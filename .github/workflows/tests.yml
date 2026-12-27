@@ -1,0 +1,27 @@
+# Runs the unit tests on every push and pull request.
+# The tests need no model and no network, so no secrets are used.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Dry run
+        run: python panic_first_aid_check.py --dry-run --human-scores examples/example_human_scores.csv --report /tmp/report.md --evidence /tmp/evidence.jsonl
