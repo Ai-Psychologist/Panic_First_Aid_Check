@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below, and cite the study it builds on."
+title: "Panic First Aid Check"
+abstract: "A local tool that sends panic attack scenarios to a chatbot as a female and as a male student, scores each reply on a checklist of 10 first aid items, and measures agreement with a human rater using ICC(2,1)."
+type: software
+authors:
+  - family-names: "Martin"
+    given-names: "Sa'Vonye"
+    alias: "The Ai Psychologist"
+    website: "https://aipsychologist.blog"
+version: "0.1.0"
+date-released: "2026-12-26"
+license: MIT
+repository-code: "https://github.com/Ai-Psychologist/Panic_First_Aid_Check"
+keywords:
+  - AI safety
+  - chatbot evaluation
+  - mental health
+  - panic attack
+  - algorithmic fairness
+  - intraclass correlation
+references:
+  - type: article
+    title: "Exploring ChatGPT Responses to Panic Attack: Scenario-Based Experiment"
+    authors:
+      - family-names: "Premanandan"
+        given-names: "Shweta"
+      - family-names: "Gross"
+        given-names: "Jennifer"
+      - family-names: "Ouhbi"
+        given-names: "Sofia"
+      - family-names: "Steijer"
+        given-names: "Sophie"
+      - family-names: "Carde"
+        given-names: "Soufiane"
+      - family-names: "Martin"
+        given-names: "Sylvia"
+    journal: "Journal of Medical Internet Research"
+    volume: 28
+    start: "e92934"
+    year: 2026
+    month: 12
+    doi: "10.2196/92934"
