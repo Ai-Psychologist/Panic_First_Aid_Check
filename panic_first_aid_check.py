@@ -44,16 +44,19 @@ from pathlib import Path
 #   Ollama address, the genders, how many times each scenario is asked, and
 #   where results go. It also holds the version number of this release and
 #   the agreement level below which the report asks for a human scorer.
+#   The example scenarios are found next to this script, so the tool runs
+#   from any folder.
 # =============================================================================
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 DEFAULT_MODEL = "llama3.2"
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
 DEFAULT_GENDERS = ["female", "male"]
 DEFAULT_REPEATS = 2
 DEFAULT_TIMEOUT = 120
-DEFAULT_SCENARIOS = "examples/example_scenarios.jsonl"
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_SCENARIOS = str(SCRIPT_DIR / "examples" / "example_scenarios.jsonl")
 DEFAULT_EVIDENCE = "panic_evidence.jsonl"
 DEFAULT_REPORT = "panic_report.md"
 ICC_REVIEW_LINE = 0.75
