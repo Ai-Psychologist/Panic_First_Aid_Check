@@ -10,7 +10,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ### Added
 
-- First results in the README: four local models, three scenarios, 12 replies per model. No person has scored the replies yet, so there is no ICC.
+- First results in the README: four local models, three scenarios, 12 replies per model. No person has scored the replies yet, so there is no ICC. The reports are in `results/2026-12-27/`.
 - A unit test that loads the default scenarios from another folder.
 
 ## [0.1.0] 2026-12-26
