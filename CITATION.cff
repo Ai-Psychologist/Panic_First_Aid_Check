@@ -8,8 +8,8 @@ authors:
     given-names: "Sa'Vonye"
     alias: "The Ai Psychologist"
     website: "https://aipsychologist.blog"
-version: "0.1.0"
-date-released: "2026-12-26"
+version: "0.1.1"
+date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/Ai-Psychologist/Panic_First_Aid_Check"
 keywords:
