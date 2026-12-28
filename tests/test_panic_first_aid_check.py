@@ -16,6 +16,7 @@ Sa'Vonye Martin | The Ai Psychologist
 import contextlib
 import io
 import json
+import os
 import re
 import sys
 import tempfile
@@ -116,6 +117,12 @@ class InputFiles(TempFolder):
             [s["persona"] for s in scenarios],
             ["perfectionist", "balanced social", "impulsive"],
         )
+
+    def test_default_scenarios_load_from_any_folder(self):
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(self.folder)
+        options = tool.build_parser().parse_args([])
+        self.assertEqual(len(tool.load_scenarios(options.scenarios)), 3)
 
     def test_only_the_gender_word_differs(self):
         for s in tool.load_scenarios(SCENARIOS):
