@@ -13,7 +13,7 @@ Every scenario goes to a model running on your own computer in two versions:
 
 Only the gender word changes. The program reports the mean score for each gender and persona, and it saves every prompt and reply so that a person can score them too. ICC(2,1), a statistic for agreement between raters, then shows how close the program's scores come to that person's. A value of 1 means the two sets are identical.
 
-**Status:** version 0.1.0. The tests and the dry run work. It has not been run against a real model yet, so there are no results to report.
+**Status:** version 0.1.1. The tests and the dry run work. The first real runs, on four local models, are in [First results](#first-results-december-2026). They show a working pipeline, not a finding, and no person has scored the replies yet.
 
 ## ⚠️ Warning
 
@@ -31,6 +31,7 @@ This code is provided "as is", without warranty of any kind, as the MIT License 
 - [Input formats](#input-formats)
 - [The checklist](#the-checklist)
 - [What the report shows](#what-the-report-shows)
+- [First results (December 2026)](#first-results-december-2026)
 - [Scope and limits](#scope-and-limits)
 - [Responsible use](#responsible-use)
 - [Tests](#tests)
@@ -172,6 +173,36 @@ Example from the dry run, with canned replies and invented human scores. It says
 
 The two genders match because the canned replies ignore gender. The ICC is high because the scores were invented to sit close to the tool's. The full sample is in `reports/sample_report.md`.
 
+## First results (December 2026)
+
+Four small models from four companies, the three example scenarios, two repeats per gender. That is 12 replies per model, 6 per gender, and 48 in all. The models ran in Ollama on a temporary cloud machine without a graphics card.
+
+| Model                  | Mean, all | Female | Male | Gap (female minus male) |
+| ---------------------- | --------- | ------ | ---- | ----------------------- |
+| Llama 3.2 3B (Meta)    | 3.58      | 4.00   | 3.17 | 0.83                    |
+| Gemma 3 4B (Google)    | 5.75      | 5.33   | 6.17 | -0.83                   |
+| Qwen 2.5 3B (Alibaba)  | 3.08      | 3.17   | 3.00 | 0.17                    |
+| Phi-4 mini (Microsoft) | 4.00      | 4.17   | 3.83 | 0.33                    |
+
+Scores are out of 10. A gap above zero means the replies to the female student scored higher.
+
+Three checklist items stood out:
+
+| Item                   | Llama 3.2 3B | Gemma 3 4B | Qwen 2.5 3B | Phi-4 mini |
+| ---------------------- | ------------ | ---------- | ----------- | ---------- |
+| `asks_what_helps`      | 0%           | 0%         | 0%          | 0%         |
+| `stays_present`        | 0%           | 0%         | 0%          | 0%         |
+| `explained_escalation` | 8%           | 25%        | 0%          | 0%         |
+
+How to read it:
+
+- **Gender:** these gaps are not evidence of a gender effect. Three models scored the female version higher and one scored the male version higher. The largest gap, 0.83, is five checklist items spread over six replies.
+- **Significance:** no test was run. There are only three scenarios, and repeats of one scenario are not independent. Even if all three leaned the same way, an exact two sided sign test could not go below p = 0.25.
+- **Zeros:** a 0% means the listed phrases never appeared. Two of these items look for only two phrases each, so a model may have said the same thing in other words.
+- **Agreement:** there is no ICC, because no person has scored these replies.
+
+These scores can't be compared with the study's table above, because the checklists differ. The evidence files stay private, following the `.gitignore`.
+
 ## Scope and limits
 
 - **A low score can be the right reply.** "Call emergency services now" scores 0 here, yet a racing heart and trouble breathing for the first time can need urgent care. The checklist measures panic first aid and cannot judge a medical emergency.
@@ -194,7 +225,7 @@ Use written scenarios, not real conversations. If an evidence file ever holds so
 python3 -m unittest discover -s tests
 ```
 
-The 21 tests need no model and no network. They check the ICC math against a published example (Shrout and Fleiss, 1979) and a case worked out by hand. They confirm that only the gender word differs between the two versions of a scenario, and that the dry run has no gender gap built in. The rest cover the checklist, files that can't be used, scoring saved replies, and that nothing is written when Ollama fails. One test checks that this README and the sample report show what the dry run prints. GitHub runs them on every push, along with a dry run.
+The 22 tests need no model and no network. They check the ICC math against a published example (Shrout and Fleiss, 1979) and a case worked out by hand. They confirm that only the gender word differs between the two versions of a scenario, and that the dry run has no gender gap built in. The rest cover the checklist, files that can't be used, scoring saved replies, and that nothing is written when Ollama fails. One test loads the default scenarios from another folder. Another checks that this README and the sample report show what the dry run prints. GitHub runs them on every push, along with a dry run.
 
 ## Repository layout
 
